@@ -9,6 +9,7 @@ import plotly.graph_objects as go
 import streamlit as st
 import simulator as S
 import modeling as M
+import hmac
 
 st.set_page_config(page_title="C.A.V.A. Electronic Tongue AI Lab", page_icon="🧪", layout="wide")
 st.markdown("""<style>
@@ -17,6 +18,39 @@ st.markdown("""<style>
 div[data-testid="stMetric"]{background:#eaf2ee;padding:10px 14px;border:1px solid #d5e5de;border-radius:10px}
 h1,h2,h3{letter-spacing:-.025em}
 </style>""",unsafe_allow_html=True)
+
+def check_password():
+    if st.session_state.get("authenticated", False):
+        return True
+
+    st.title("C.A.V.A. Electronic Tongue AI Lab")
+    st.subheader("Wirtualne laboratorium badawcze")
+    st.info("Wprowadź hasło przekazane przez prowadzącego.")
+
+    def verify():
+        entered = st.session_state.pop("password_input", "")
+        expected = st.secrets["APP_PASSWORD"]
+
+        st.session_state["authenticated"] = hmac.compare_digest(
+            entered.encode("utf-8"),
+            expected.encode("utf-8")
+        )
+
+    with st.form("login_form"):
+        st.text_input(
+            "Hasło dostępu",
+            type="password",
+            key="password_input"
+        )
+        st.form_submit_button("Wejdź do laboratorium", on_click=verify)
+
+    if st.session_state.get("authenticated") is False:
+        st.error("Nieprawidłowe hasło.")
+
+    return False
+
+if not check_password():
+    st.stop()
 
 PAGES=["Laboratorium","Pomiar wstępny","Kampania","Integracja danych","Analiza EDA","Modele AI","Eksperymenty ML","Test rzeczny"]
 DEFAULTS={"records":[],"data":None,"calibrations":{},"prelim":{},"history":[],"result":None,"rng":np.random.default_rng(2026),"mask_previous":[S.IONS[0]],"selected_ions":[S.IONS[0]],"last_trace":None,"last_delta":None,"blind":None,"diagnostic":{},"last_manual":None}

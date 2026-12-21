@@ -40,9 +40,9 @@ def require_password():
 
 require_password()
 # The original responsive interface is entirely contained inside one component.
-# Zero Streamlit margins and no duplicate navigation; a viewport-height iframe has its own scroll.
+# Zero Streamlit margins; the component shell owns vertical scrolling.
+# Leave the host scrollable as a fallback if the iframe cannot fit the viewport.
 st.markdown("""<style>
-[data-testid="stAppViewContainer"] section[data-testid="stMain"] {overflow:hidden}
 [data-testid="stHeader"] {display:none}
 [data-testid="stToolbar"] {display:none}
 [data-testid="stSidebar"] {display:none}
@@ -50,7 +50,7 @@ st.markdown("""<style>
   padding:0!important; margin:0!important; max-width:100%!important;
 }
 [data-testid="stVerticalBlock"] {gap:0!important}
-iframe[title*="cava_lab"] {width:100%!important;height:100dvh!important;border:0!important;display:block}
+iframe[title*="cava_lab"] {width:100%!important;height:100vh!important;height:100dvh!important;border:0!important;display:block}
 </style>""",unsafe_allow_html=True)
 
 lab=declare_component("cava_lab",path=str(Path(__file__).parent/"frontend"))

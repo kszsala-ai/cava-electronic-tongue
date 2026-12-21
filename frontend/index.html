@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="pl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C.A.V.A. Electronic Tongue AI Lab</title><meta name="description" content="Wirtualne laboratorium dydaktyczne: potencjometria, interferencje, analiza danych i modele AI."><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C.A.V.A. Electronic Tongue AI Lab</title><meta name="description" content="Wirtualne laboratorium dydaktyczne: potencjometria, interferencje, analiza danych i modele AI."><link rel="stylesheet" href="style.css?v=091"></head>
 <body>
 <p id="cava-connection" role="status">Łączenie z wirtualnym laboratorium…</p>
-<div class="shell" hidden>
-<aside><div class="brand"><div class="logo">C<span>.</span></div><div><strong>C.A.V.A.</strong><small>Research Lab</small></div></div><nav id="nav" aria-label="Etapy warsztatu"></nav><div class="aside-foot"><span class="dot"></span> Symulacja dydaktyczna<br><small>Wersja 0.9 · dane syntetyczne</small></div></aside>
+<div class="shell" hidden tabindex="0" role="region" aria-label="Obszar roboczy laboratorium">
+<aside><div class="brand"><div class="logo">C<span>.</span></div><div><strong>C.A.V.A.</strong><small>Research Lab</small></div></div><nav id="nav" aria-label="Etapy warsztatu"></nav><div class="aside-foot"><span class="dot"></span> Symulacja dydaktyczna<br><small>Wersja 0.9.1 · dane syntetyczne</small></div></aside>
 <div class="workspace"><header><div><h1>Electronic Tongue AI Lab</h1><p>Warsztat: od pomiaru jonów do przewidywania stężeń</p></div><div class="header-right"><span id="status">0 pomiarów</span><button id="reset" class="outline">Nowa sesja</button></div></header>
 <main id="main"></main><footer>Model uproszczony · potencjały w mV · stężenia w mmol/L · współczynniki selektywności hipotetyczne</footer></div>
 </div>
 <div id="cava-training-overlay" hidden role="status" aria-live="polite"><div><h3><span class="cava-spinner"></span>Uczenie modeli w Pythonie</h3><p>Trwa dopasowanie i walidacja. Dane pomiarowe oraz zapisane modele pozostają w tej sesji.</p></div></div>
-<script src="bridge.js"></script><script src="engine.js"></script><script src="predict.js"></script><script src="app.js"></script>
+<script src="bridge.js"></script><script src="engine.js"></script><script src="predict.js"></script><script src="app.js?v=091"></script>
 </body></html>
